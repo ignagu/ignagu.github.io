@@ -42,7 +42,7 @@
   "home.ctaWhy": "Why this exists",
   "why.title": "Why this exists",
   "why.statementHtml": "Good AI work shouldn't stay with the people <em>who can code.</em>",
-  "why.text": "Most AI projects are shared on GitHub. To use one, you clone a repository, install tools, set up keys and type commands in a terminal. That shuts most people out. Here, every project is a single file you add to Claude. If you can attach a photo to an email, you can use these.",
+  "why.text": "Most AI projects are shared on GitHub. To use one, you clone a repository, install tools, set up keys and type commands in a terminal. That shuts most people out. Here, every project opens in Claude with one click, and you can read the full prompt before you start. If you can send a message, you can use these.",
   "why.usualTitle": "The usual way",
   "why.usual1": "Create a GitHub account",
   "why.usual2": "Clone the repository",
@@ -51,8 +51,8 @@
   "why.usual5": "Run commands in a terminal",
   "why.hereTitle": "Here",
   "why.here1": "Press Open in Claude",
-  "why.here2": "Save the Skill",
-  "why.here3": "Ask for your first result",
+  "why.here2": "Press send",
+  "why.here3": "Save the Skill",
   "why.note": "You need a Claude account. Daily or monthly scheduling needs a paid plan.",
   "projects.downloadHow": "In Claude, open Plugins, click Add, then Upload plugin, and pick the .zip.",
   "projects.open": "Open in Claude",
@@ -76,5 +76,6 @@
   "prompt.copyFail": "Copy failed",
   "prompt.overview": "Overview",
   "prompt.when": "When Claude uses it:",
-  "prompt.code": "Page code"
+  "prompt.code": "Page code",
+  "why.hereNote": "That's it. The message is already written, and there is nothing to install."
 }

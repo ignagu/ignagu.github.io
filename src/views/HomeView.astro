@@ -41,6 +41,7 @@ const how = [1, 2, 3].map((n) => ({ n, title: t(lang, `home.how${n}t`), text: t(
           <ol>
             {[1, 2, 3].map((n) => <li><span class="n display" aria-hidden="true">{n}</span>{t(lang, `why.here${n}`)}</li>)}
           </ol>
+          <p class="here-note">{t(lang, 'why.hereNote')}</p>
         </div>
       </div>
       <p class="meta why-note">{t(lang, 'why.note')}</p>
@@ -118,6 +119,8 @@ const how = [1, 2, 3].map((n) => ({ n, title: t(lang, `home.how${n}t`), text: t(
   .here .col-title { color: var(--accent); }
   .here li { display: grid; grid-template-columns: 34px minmax(0, 1fr); align-items: center; gap: 10px; font-weight: 500; font-size: 1.02rem; line-height: 1.3; }
   .here .n { width: 34px; height: 34px; border-radius: 50%; background: var(--accent); color: #fff; display: grid; place-items: center; font-size: 1.2rem; line-height: 1; }
+  .here { display: flex; flex-direction: column; }
+  .here-note { margin: auto 0 0; padding-top: 22px; font-size: 0.9rem; line-height: 1.45; color: rgb(247 246 242 / 0.72); }
   @media (max-width: 420px) { .compare { grid-template-columns: minmax(0, 1fr); } }
   .why-note { grid-column: 1 / -1; margin: 0; }
   .hero h1 { font-size: clamp(3.4rem, 10.5vw, 8.5rem); margin: 22px 0 28px; max-width: 11ch; }
