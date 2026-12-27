@@ -3,6 +3,7 @@ import { render } from 'astro:content';
 import { Image } from 'astro:assets';
 import Base from '../../layouts/Base.astro';
 import TallyEmbed from '../../components/TallyEmbed.astro';
+import PromptViewer from '../../components/PromptViewer.astro';
 import { t } from '../../i18n';
 import { formatDate } from '../../lib/format';
 import { getProjects } from '../../lib/content';
@@ -37,7 +38,7 @@ const downloadIcon = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v
       <a class:list={['btn', { secondary: openHref }]} href={skillHref} download><Fragment set:html={downloadIcon} />{t(lang, openHref ? 'projects.downloadBackup' : 'projects.download')}</a>
       <a class="btn secondary" href="#how">{t(lang, 'projects.howJump')}</a>
     </div>
-    <p class="meta rise rise-4">{t(lang, openHref ? 'projects.openNote' : 'projects.downloadNote')}</p>
+    <p class="meta rise rise-4">{t(lang, openHref ? 'projects.openNote' : 'projects.downloadNote')} <a href="#prompt">{t(lang, 'prompt.jump')}</a></p>
   </header>
 
   {d.cover && (
@@ -96,6 +97,8 @@ const downloadIcon = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v
       </div>
     </div>
   </section>
+
+  <PromptViewer slug={entry.id} lang={lang} />
 
   <section class="wrap row" aria-labelledby="fb">
     <div>

@@ -19,7 +19,8 @@
     "@fontsource-variable/geist": "5.3.0",
     "@fontsource-variable/geist-mono": "5.3.0",
     "@fontsource/instrument-serif": "5.3.0",
-    "astro": "5.18.2"
+    "astro": "5.18.2",
+    "marked": "18.4.4"
   },
   "devDependencies": {
     "fflate": "0.8.3",

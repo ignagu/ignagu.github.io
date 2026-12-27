@@ -1,0 +1,142 @@
+---
+import { t } from '../i18n';
+import { getPrompt, MARKS } from '../lib/prompt';
+
+const { slug, lang } = Astro.props;
+const { raw, description, sections, words } = getPrompt(slug);
+const used = MARKS.filter((m) => sections.some((s) => s.marks.includes(m)));
+const minutes = Math.max(1, Math.round(words / 220));
+---
+<section id="prompt" class="wrap row prompt" aria-labelledby="prompt-title">
+  <div>
+    <h2 id="prompt-title" class="display">{t(lang, 'prompt.title')}</h2>
+    <p class="intro">{t(lang, 'prompt.intro')}</p>
+    <ul class="legend" aria-label={t(lang, 'prompt.legend')}>
+      {used.map((m) => (
+        <li>
+          <button type="button" data-focus={m} aria-pressed="false">
+            <span class={`key ${m}`} aria-hidden="true"></span>
+            <span><strong>{t(lang, `prompt.${m}`)}</strong><small>{t(lang, `prompt.${m}Note`)}</small></span>
+          </button>
+        </li>
+      ))}
+    </ul>
+  </div>
+  <div class="viewer">
+    <div class="bar">
+      <span class="meta">{words.toLocaleString('en-GB')} words, {minutes} min read</span>
+      <span class="tools">
+        <button type="button" data-all data-open={t(lang, 'prompt.open')} data-close={t(lang, 'prompt.close')}>{t(lang, 'prompt.open')}</button>
+        <button type="button" data-copy data-done={t(lang, 'prompt.copied')} data-fail={t(lang, 'prompt.copyFail')}>{t(lang, 'prompt.copy')}</button>
+      </span>
+    </div>
+    {sections.map((s, i) => (
+      <details open={i === 0}>
+        <summary>
+          <span class="name">{s.title || t(lang, 'prompt.overview')}</span>
+          {s.code && <span class="meta">{t(lang, 'prompt.code')}</span>}
+          <span class="dots" aria-hidden="true">{s.marks.map((m) => <span class={`key ${m}`}></span>)}</span>
+        </summary>
+        <div class="text">
+          {i === 0 && <p class="when"><strong>{t(lang, 'prompt.when')}</strong> {description}</p>}
+          <Fragment set:html={s.html} />
+        </div>
+      </details>
+    ))}
+    <script is:inline type="application/json" data-raw set:html={JSON.stringify(raw).replace(/</g, '\\u003c')}></script>
+  </div>
+</section>
+
+<script>
+  const root = document.querySelector<HTMLElement>('#prompt');
+  if (root) {
+    const items = [...root.querySelectorAll('details')];
+    const all = root.querySelector<HTMLButtonElement>('[data-all]')!;
+    const copy = root.querySelector<HTMLButtonElement>('[data-copy]')!;
+    const keys = [...root.querySelectorAll<HTMLButtonElement>('[data-focus]')];
+    const sync = () => { all.textContent = items.every((d) => d.open) ? all.dataset.close! : all.dataset.open!; };
+    items.forEach((d) => d.addEventListener('toggle', sync));
+    all.addEventListener('click', () => {
+      const open = !items.every((d) => d.open);
+      items.forEach((d) => (d.open = open));
+    });
+    // Press a colour to open the sections that use it and fade everything else.
+    keys.forEach((k) => k.addEventListener('click', () => {
+      const on = k.getAttribute('aria-pressed') !== 'true';
+      keys.forEach((o) => o.setAttribute('aria-pressed', String(on && o === k)));
+      if (on) {
+        root.dataset.focus = k.dataset.focus;
+        items.forEach((d) => (d.open = !!d.querySelector(`mark.${k.dataset.focus}`)));
+      } else delete root.dataset.focus;
+    }));
+    const label = copy.textContent!;
+    copy.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(JSON.parse(root.querySelector('[data-raw]')!.textContent!));
+        copy.textContent = copy.dataset.done!;
+      } catch { copy.textContent = copy.dataset.fail!; }
+      setTimeout(() => (copy.textContent = label), 2000);
+    });
+  }
+</script>
+
+<style>
+  .prompt { --edit: #ffedb3; --edit-line: #d99a00; --ask: #dce9fb; --ask-line: #3d78c9; --limit: var(--accent-soft); --limit-line: var(--accent); }
+  .row > * { min-width: 0; }
+  .row { display: grid; gap: 24px 48px; margin-top: clamp(56px, 8vw, 112px); scroll-margin-top: 80px; }
+  @media (min-width: 900px) {
+    .row { grid-template-columns: 300px minmax(0, 1fr); }
+    .row > :first-child { position: sticky; top: 96px; align-self: start; }
+  }
+  h2 { font-size: clamp(2.1rem, 3.6vw, 2.9rem); }
+  .intro { color: var(--ink-2); margin: 12px 0 0; max-width: 34ch; }
+  button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
+
+  .legend { list-style: none; margin: 20px 0 0; padding: 0; display: grid; gap: 6px; }
+  .legend button { width: 100%; display: grid; grid-template-columns: 18px 1fr; gap: 12px; text-align: left; padding: 10px 12px; border: 1px solid transparent; border-radius: var(--radius-sm); margin-left: -12px; }
+  .legend button[aria-pressed='true'] { background: var(--surface); border-color: var(--line-2); }
+  @media (hover: hover) { .legend button:hover { background: var(--surface); } }
+  .legend strong { display: block; font-weight: 600; font-size: 0.95rem; line-height: 1.35; }
+  .legend small { display: block; font-size: 0.85rem; line-height: 1.4; color: var(--ink-2); }
+  .key { width: 16px; height: 16px; border-radius: 5px; border: 1.5px solid; margin-top: 2px; display: inline-block; }
+  .key.edit { background: var(--edit); border-color: var(--edit-line); }
+  .key.ask { background: var(--ask); border-color: var(--ask-line); border-radius: 50%; }
+  .key.limit { background: var(--limit); border-color: var(--limit-line); border-radius: 0; }
+
+  .viewer { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; }
+  .bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; padding: 12px 14px 12px 24px; background: var(--surface-2); }
+  .tools { display: flex; gap: 6px; }
+  .tools button { font-size: 0.875rem; font-weight: 500; min-height: 40px; padding: 0 14px; border-radius: 999px; background: var(--surface); border: 1px solid var(--line-2); }
+  @media (hover: hover) { .tools button:hover { border-color: var(--ink); } }
+  details { border-top: 1px solid var(--line); }
+  summary { display: flex; align-items: center; gap: 12px; padding: 15px 24px; cursor: pointer; list-style: none; }
+  summary::-webkit-details-marker { display: none; }
+  summary::before { content: ''; flex: none; width: 7px; height: 7px; border-right: 1.75px solid var(--ink-3); border-bottom: 1.75px solid var(--ink-3); transform: rotate(-45deg); transition: transform 0.2s var(--ease); }
+  details[open] > summary::before { transform: rotate(45deg); }
+  @media (hover: hover) { summary:hover { background: var(--bg); } }
+  summary:focus-visible { outline-offset: -3px; }
+  .name { font-weight: 600; }
+  .dots { margin-left: auto; display: flex; gap: 5px; }
+  .dots .key { width: 11px; height: 11px; margin: 0; border-radius: 3px; }
+  .dots .key.ask { border-radius: 50%; } .dots .key.limit { border-radius: 0; }
+
+  .text { padding: 2px 24px 24px 43px; color: var(--ink-2); font-size: 0.98rem; line-height: 1.7; overflow-wrap: break-word; }
+  .text :global(p) { margin: 0 0 0.9em; max-width: 68ch; }
+  .text :global(strong) { color: var(--ink); font-weight: 600; }
+  .text :global(h3) { margin: 1.5em 0 0.5em; font-size: 1.02rem; color: var(--ink); }
+  .text :global(ul), .text :global(ol) { margin: 0 0 0.9em; padding-left: 1.25em; max-width: 68ch; }
+  .text :global(li) { margin: 0.35em 0; }
+  .text :global(:last-child) { margin-bottom: 0; }
+  .text :global(code) { font-family: var(--font-mono); font-size: 0.87em; }
+  .text :global(pre) { background: var(--bg); border: 1px solid var(--line); border-radius: var(--radius-sm); padding: 16px; margin: 0 0 1em; font-size: 0.86rem; line-height: 1.65; white-space: pre-wrap; max-height: 420px; overflow: auto; }
+  .text :global(mark) { color: var(--ink); padding: 0.1em 0.25em; border-radius: 4px; -webkit-box-decoration-break: clone; box-decoration-break: clone; transition: background 0.2s var(--ease); }
+  .text :global(mark.edit) { background: var(--edit); }
+  .text :global(mark.ask) { background: var(--ask); }
+  .text :global(mark.limit) { background: var(--limit); }
+  .prompt[data-focus] .text { color: var(--ink-3); }
+  .prompt[data-focus] .text :global(strong) { color: inherit; }
+  .prompt[data-focus='edit'] .text :global(mark:not(.edit)),
+  .prompt[data-focus='ask'] .text :global(mark:not(.ask)),
+  .prompt[data-focus='limit'] .text :global(mark:not(.limit)) { background: none; color: inherit; }
+  @media (max-width: 600px) { .bar { padding-left: 16px; } summary { padding: 15px 16px; } .text { padding: 2px 16px 20px; } }
+</style>
