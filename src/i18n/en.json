@@ -61,7 +61,7 @@
   "projects.backupNote": "Button not working? Use the download.",
   "prompt.title": "The full prompt",
   "prompt.jump": "Read the full prompt first.",
-  "prompt.intro": "Everything Claude is told to do, word for word. Press a colour to see only those parts.",
+  "prompt.intro": "Everything Claude is told to do, word for word. Tick the colours you want to see.",
   "prompt.legend": "Colour guide",
   "prompt.edit": "Yours to change",
   "prompt.editNote": "Blanks and defaults you can set",
@@ -77,5 +77,7 @@
   "prompt.overview": "Overview",
   "prompt.when": "When Claude uses it:",
   "prompt.code": "Page code",
-  "why.hereNote": "That's it. The message is already written, and there is nothing to install."
+  "why.hereNote": "That's it. The message is already written, and there is nothing to install.",
+  "prompt.selectAll": "Select all",
+  "prompt.selectNone": "Unselect all"
 }

@@ -11,16 +11,20 @@ const minutes = Math.max(1, Math.round(words / 220));
   <div>
     <h2 id="prompt-title" class="display">{t(lang, 'prompt.title')}</h2>
     <p class="intro">{t(lang, 'prompt.intro')}</p>
-    <ul class="legend" aria-label={t(lang, 'prompt.legend')}>
+    <fieldset class="legend">
+      <legend class="visually-hidden">{t(lang, 'prompt.legend')}</legend>
       {used.map((m) => (
-        <li>
-          <button type="button" data-focus={m} aria-pressed="false">
-            <span class={`key ${m}`} aria-hidden="true"></span>
-            <span><strong>{t(lang, `prompt.${m}`)}</strong><small>{t(lang, `prompt.${m}Note`)}</small></span>
-          </button>
-        </li>
+        <label>
+          <span class={`key ${m}`} aria-hidden="true"></span>
+          <span><strong>{t(lang, `prompt.${m}`)}</strong><small>{t(lang, `prompt.${m}Note`)}</small></span>
+          <input type="checkbox" value={m} checked autocomplete="off" />
+        </label>
       ))}
-    </ul>
+      <div class="picks">
+        <button type="button" data-pick="all" disabled>{t(lang, 'prompt.selectAll')}</button>
+        <button type="button" data-pick="none">{t(lang, 'prompt.selectNone')}</button>
+      </div>
+    </fieldset>
   </div>
   <div class="viewer">
     <div class="bar">
@@ -53,21 +57,27 @@ const minutes = Math.max(1, Math.round(words / 220));
     const items = [...root.querySelectorAll('details')];
     const all = root.querySelector<HTMLButtonElement>('[data-all]')!;
     const copy = root.querySelector<HTMLButtonElement>('[data-copy]')!;
-    const keys = [...root.querySelectorAll<HTMLButtonElement>('[data-focus]')];
+    const boxes = [...root.querySelectorAll<HTMLInputElement>('.legend input')];
+    const picks = [...root.querySelectorAll<HTMLButtonElement>('[data-pick]')];
     const sync = () => { all.textContent = items.every((d) => d.open) ? all.dataset.close! : all.dataset.open!; };
     items.forEach((d) => d.addEventListener('toggle', sync));
     all.addEventListener('click', () => {
       const open = !items.every((d) => d.open);
       items.forEach((d) => (d.open = open));
     });
-    // Press a colour to open the sections that use it and fade everything else.
-    keys.forEach((k) => k.addEventListener('click', () => {
-      const on = k.getAttribute('aria-pressed') !== 'true';
-      keys.forEach((o) => o.setAttribute('aria-pressed', String(on && o === k)));
-      if (on) {
-        root.dataset.focus = k.dataset.focus;
-        items.forEach((d) => (d.open = !!d.querySelector(`mark.${k.dataset.focus}`)));
-      } else delete root.dataset.focus;
+    // All ticked: every colour. Some: open the parts that use them and fade the rest. None: plain text.
+    const show = () => {
+      const on = boxes.filter((b) => b.checked).map((b) => b.value);
+      const some = on.length > 0 && on.length < boxes.length;
+      root.dataset.off = boxes.filter((b) => !b.checked).map((b) => b.value).join(' ');
+      root.toggleAttribute('data-some', some);
+      picks.forEach((p) => (p.disabled = on.length === (p.dataset.pick === 'all' ? boxes.length : 0)));
+      if (some) items.forEach((d) => (d.open = !!d.querySelector(on.map((m) => `mark.${m}`).join())));
+    };
+    boxes.forEach((b) => b.addEventListener('change', show));
+    picks.forEach((p) => p.addEventListener('click', () => {
+      boxes.forEach((b) => (b.checked = p.dataset.pick === 'all'));
+      show();
     }));
     const label = copy.textContent!;
     copy.addEventListener('click', async () => {
@@ -92,10 +102,15 @@ const minutes = Math.max(1, Math.round(words / 220));
   .intro { color: var(--ink-2); margin: 12px 0 0; max-width: 34ch; }
   button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
 
-  .legend { list-style: none; margin: 20px 0 0; padding: 0; display: grid; gap: 6px; }
-  .legend button { width: 100%; display: grid; grid-template-columns: 18px 1fr; gap: 12px; text-align: left; padding: 10px 12px; border: 1px solid transparent; border-radius: var(--radius-sm); margin-left: -12px; }
-  .legend button[aria-pressed='true'] { background: var(--surface); border-color: var(--line-2); }
-  @media (hover: hover) { .legend button:hover { background: var(--surface); } }
+  .legend { border: 0; margin: 18px 0 0 -12px; padding: 0; display: grid; gap: 4px; }
+  .legend label { display: grid; grid-template-columns: 18px 1fr 20px; gap: 12px; padding: 10px 12px; border-radius: var(--radius-sm); cursor: pointer; }
+  @media (hover: hover) { .legend label:hover { background: var(--surface); } }
+  .legend input { width: 20px; height: 20px; margin: 1px 0 0; accent-color: var(--ink); cursor: pointer; }
+  .legend label:has(input:not(:checked)) .key { background: transparent; border-color: var(--line-2); }
+  .picks { display: flex; gap: 8px; padding: 8px 12px 0; }
+  .picks button { font-size: 0.875rem; font-weight: 500; min-height: 40px; padding: 0 14px; border-radius: 999px; background: var(--surface); border: 1px solid var(--line-2); }
+  .picks button:disabled { color: var(--ink-3); background: transparent; cursor: default; }
+  @media (hover: hover) { .picks button:not(:disabled):hover { border-color: var(--ink); } }
   .legend strong { display: block; font-weight: 600; font-size: 0.95rem; line-height: 1.35; }
   .legend small { display: block; font-size: 0.85rem; line-height: 1.4; color: var(--ink-2); }
   .key { width: 16px; height: 16px; border-radius: 5px; border: 1.5px solid; margin-top: 2px; display: inline-block; }
@@ -133,10 +148,10 @@ const minutes = Math.max(1, Math.round(words / 220));
   .text :global(mark.edit) { background: var(--edit); }
   .text :global(mark.ask) { background: var(--ask); }
   .text :global(mark.limit) { background: var(--limit); }
-  .prompt[data-focus] .text { color: var(--ink-3); }
-  .prompt[data-focus] .text :global(strong) { color: inherit; }
-  .prompt[data-focus='edit'] .text :global(mark:not(.edit)),
-  .prompt[data-focus='ask'] .text :global(mark:not(.ask)),
-  .prompt[data-focus='limit'] .text :global(mark:not(.limit)) { background: none; color: inherit; }
+  .prompt[data-some] .text { color: var(--ink-3); }
+  .prompt[data-some] .text :global(strong) { color: inherit; }
+  .prompt[data-off~='edit'] .text :global(mark.edit),
+  .prompt[data-off~='ask'] .text :global(mark.ask),
+  .prompt[data-off~='limit'] .text :global(mark.limit) { background: none; color: inherit; padding: 0; }
   @media (max-width: 600px) { .bar { padding-left: 16px; } summary { padding: 15px 16px; } .text { padding: 2px 16px 20px; } }
 </style>
