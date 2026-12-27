@@ -93,8 +93,8 @@ p { margin: 0 0 1em; }
   border-bottom: 1px solid transparent;
 }
 .site-header .wrap { display: flex; align-items: center; justify-content: space-between; height: 64px; gap: 16px; }
-.brand { display: inline-flex; align-items: center; gap: 10px; font-weight: 600; letter-spacing: -0.01em; text-decoration: none; }
-.brand-mark { width: 32px; height: 32px; flex: none; }
+.brand { display: inline-flex; align-items: center; min-height: 44px; }
+.wordmark { height: 34px; width: auto; display: block; }
 .header-links { display: flex; align-items: center; gap: 6px; }
 .header-links a {
   font-size: 0.9rem; text-decoration: none; color: var(--ink-2); padding: 8px 12px; border-radius: 999px;
