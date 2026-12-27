@@ -3,7 +3,7 @@
   "name": "AI Projects",
   "handle": "ignagu",
   "tagline": "Useful AI tools, no setup",
-  "description": "Useful AI tools built with Claude, shared so anyone can use them. No GitHub, no code: download one file, add it to Claude, done.",
+  "description": "Useful AI tools built with Claude, shared so anyone can use them. No GitHub, no code: open one in Claude, save it, done.",
   "skillSource": "https://raw.githubusercontent.com/ignagu/ignagu.github.io/main/src/content/projects",
   "linkedin": "",
   "_notes": "linkedin: paste your full profile URL (https://www.linkedin.com/in/...). Leave empty to hide the LinkedIn link."
