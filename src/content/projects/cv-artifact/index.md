@@ -12,9 +12,10 @@ screenshots:
     alt: The same example CV as a one page A4 PDF
     caption: The matching A4 PDF, on one page.
 steps:
-  - "<strong>Add the Skill to Claude.</strong> Download it with the button on this page. In Claude, open <em>Customize</em>, then <em>Skills</em>, click <em>+</em>, choose <em>Upload a skill</em>, pick the .zip, and switch it on."
+  - "<strong>Add the Skill to Claude.</strong> Press <em>Open in Claude</em> on this page and send the message that is already written. Claude explains the Skill, then gives it to you to save."
   - "<strong>Create your CV.</strong> In a new chat, attach your old CV and type: <em>Create my CV.</em> Claude asks a few questions, shows you the text, then makes the page and the PDF. No old CV? It interviews you instead."
   - "<strong>Update it by asking.</strong> New job, new course, new language? Type: <em>Add my new job to my CV.</em> Claude updates the same page and gives you a new PDF."
+openInClaude: true
 tallyId: ""
 ---
 

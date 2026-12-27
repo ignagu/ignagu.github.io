@@ -37,8 +37,9 @@ The scan also runs automatically:
    - `title`, `summary`, `date` (YYYY-MM-DD; shown as DD/MM/YYYY).
    - `status: live` once it is finished (or `placeholder` while it is in progress).
    - `screenshots`: images placed in the `screenshots/` folder, each with a short `alt` text describing it.
-   - `steps`: at most three steps for AI beginners. Uploading a skill: *Customize*, *Skills*, *+*, *Upload a skill*, then switch it on.
+   - `steps`: at most three steps for AI beginners. Uploading a skill: *Plugins*, *Add*, *Upload plugin* (web or desktop, not phones).
    - `frequency` (`daily`, `weekly` or `monthly`) and `schedule` (when it arrives, e.g. `Every morning, at the time you choose`) for scheduled projects. These show the frequency tag and the "Hands-off" note.
+   - `openInClaude: true` adds an "Open in Claude" button that opens a chat with a message ready to send. The message is in `src/lib/open-in-claude.ts`. It only works when the skill is a single `SKILL.md`. The download stays as a backup.
    - `tallyId`: the ID of the Tally form (see below). Leave empty to show a "coming soon" note.
    - The Markdown body is the "What it does" section.
 3. Put the Claude Skill files in the `skill/` folder (at least a `SKILL.md` whose `name` matches the folder name, with a `description` under 200 characters). The downloadable `.zip` is built automatically. Do not commit zips.

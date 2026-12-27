@@ -6,6 +6,7 @@ import TallyEmbed from '../../components/TallyEmbed.astro';
 import { t } from '../../i18n';
 import { formatDate } from '../../lib/format';
 import { getProjects } from '../../lib/content';
+import { openInClaudeUrl } from '../../lib/open-in-claude';
 
 export async function getStaticPaths() {
   const items = await getProjects('en');
@@ -17,6 +18,7 @@ const lang = entry.data.lang;
 const { Content } = await render(entry);
 const d = entry.data;
 const skillHref = `/downloads/skills/${entry.id}.zip`;
+const openHref = d.openInClaude ? openInClaudeUrl(entry.id, d.title) : undefined;
 const downloadIcon = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v8.5M4.5 7 8 10.5 11.5 7M2.5 13.5h11" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 ---
 <Base title={d.title} description={d.summary} lang={lang} type="article"
@@ -31,10 +33,11 @@ const downloadIcon = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v
     <h1 class="display rise rise-2">{d.title}</h1>
     <p class="p-lead rise rise-3">{d.summary}</p>
     <div class="actions rise rise-4">
-      <a class="btn" href={skillHref} download><Fragment set:html={downloadIcon} />{t(lang, 'projects.download')}</a>
+      {openHref && <a class="btn" href={openHref} target="_blank" rel="noopener">{t(lang, 'projects.open')} <span aria-hidden="true">↗</span></a>}
+      <a class:list={['btn', { secondary: openHref }]} href={skillHref} download><Fragment set:html={downloadIcon} />{t(lang, openHref ? 'projects.downloadBackup' : 'projects.download')}</a>
       <a class="btn secondary" href="#how">{t(lang, 'projects.howJump')}</a>
     </div>
-    <p class="meta rise rise-4">{t(lang, 'projects.downloadNote')}</p>
+    <p class="meta rise rise-4">{t(lang, openHref ? 'projects.openNote' : 'projects.downloadNote')}</p>
   </header>
 
   {d.cover && (
@@ -87,8 +90,9 @@ const downloadIcon = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v
         </aside>
       )}
       <div class="download">
-        <a class="btn" href={skillHref} download><Fragment set:html={downloadIcon} />{t(lang, 'projects.download')}</a>
-        <span class="download-note"><strong>{t(lang, 'projects.downloadNote')}</strong> {t(lang, 'projects.downloadHow')}</span>
+        {openHref && <a class="btn" href={openHref} target="_blank" rel="noopener">{t(lang, 'projects.open')} <span aria-hidden="true">↗</span></a>}
+        <a class:list={['btn', { secondary: openHref }]} href={skillHref} download><Fragment set:html={downloadIcon} />{t(lang, openHref ? 'projects.downloadBackup' : 'projects.download')}</a>
+        <span class="download-note"><strong>{t(lang, openHref ? 'projects.backupNote' : 'projects.downloadNote')}</strong> {t(lang, 'projects.downloadHow')}</span>
       </div>
     </div>
   </section>

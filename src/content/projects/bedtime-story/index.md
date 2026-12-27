@@ -8,7 +8,7 @@ schedule: Every evening, at the time you choose
 cover: ./cover.svg
 screenshots: []
 steps:
-  - "<strong>Add the Skill to Claude.</strong> Download it with the button on this page. In Claude, open <em>Customize</em>, then <em>Skills</em>, click <em>+</em>, choose <em>Upload a skill</em>, pick the .zip, and switch it on."
+  - "<strong>Add the Skill to Claude.</strong> Download it with the button on this page. In Claude, on your computer or in a browser, open <em>Plugins</em>, click <em>Add</em>, choose <em>Upload plugin</em> and pick the .zip."
   - "<strong>Make your first story.</strong> In a new chat, type: <em>Write a bedtime story.</em> Claude asks a few quick questions (age, length, favourite things, time) and writes tonight's story."
   - "<strong>Make it nightly.</strong> When Claude offers to schedule it, say yes and press <em>Schedule</em>. From then on, a new story appears under <em>Scheduled</em> in Claude's sidebar every evening."
 tallyId: ""

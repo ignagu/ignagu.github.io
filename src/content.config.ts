@@ -19,6 +19,8 @@ const projects = defineCollection({
       frequency: z.enum(['daily', 'weekly', 'monthly']).optional(),
       schedule: z.string().optional(),
       tallyId: z.string().default(''),
+      // Show the "Open in Claude" button. The skill must be a single SKILL.md.
+      openInClaude: z.boolean().default(false),
       draft: z.boolean().default(false),
     }),
 });

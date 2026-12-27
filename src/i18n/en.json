@@ -7,7 +7,7 @@
   "projects.how": "How to use it",
   "projects.howIntro": "No experience needed. Three steps.",
   "projects.download": "Download the Claude Skill",
-  "projects.downloadNote": "Nothing to install. No GitHub, no code. Works in the Claude app on your phone, computer or browser.",
+  "projects.downloadNote": "No GitHub, no code. Add it once on your computer or in a browser.",
   "projects.feedback": "Feedback",
   "projects.feedbackIntro": "Tried it? Tell me what worked and what did not. No login needed.",
   "projects.feedbackSoon": "The feedback form for this project is coming soon.",
@@ -26,7 +26,7 @@
   "home.how1t": "Download the Skill",
   "home.how1": "Each project comes as a small .zip file: the instructions Claude follows to do the job well.",
   "home.how2t": "Add it to Claude",
-  "home.how2": "Upload it once under Customize, Skills. It works in the Claude app on your computer, phone or browser.",
+  "home.how2": "Upload it once in Claude, under Plugins, on your computer or in a browser. From then on, just ask.",
   "home.how3t": "Let it run",
   "home.how3": "Ask for the first result, then let Claude schedule it. Scheduled projects keep arriving with no effort.",
   "projects.howJump": "How to use it",
@@ -54,5 +54,9 @@
   "why.here2": "Add it to Claude",
   "why.here3": "Ask for your first result",
   "why.note": "You need a Claude account. Daily or monthly scheduling needs a paid plan.",
-  "projects.downloadHow": "In Claude, add the .zip under Customize, Skills."
+  "projects.downloadHow": "In Claude, open Plugins, click Add, then Upload plugin, and pick the .zip.",
+  "projects.open": "Open in Claude",
+  "projects.openNote": "Opens Claude with a message ready. You read it, press send, and save the Skill.",
+  "projects.downloadBackup": "Download instead",
+  "projects.backupNote": "Button not working? Use the download."
 }

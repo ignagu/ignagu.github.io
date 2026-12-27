@@ -8,7 +8,7 @@ schedule: Every morning, at the time you choose
 cover: ./cover.svg
 screenshots: []
 steps:
-  - "<strong>Add the Skill to Claude.</strong> Download it with the button on this page. In Claude, open <em>Customize</em>, then <em>Skills</em>, click <em>+</em>, choose <em>Upload a skill</em>, pick the .zip, and switch it on."
+  - "<strong>Add the Skill to Claude.</strong> Download it with the button on this page. In Claude, on your computer or in a browser, open <em>Plugins</em>, click <em>Add</em>, choose <em>Upload plugin</em> and pick the .zip."
   - "<strong>Make your first edition.</strong> In a new chat, type: <em>Make my daily newspaper.</em> Claude asks a few quick questions (topics, language, delivery time) and shows you today's edition."
   - "<strong>Make it daily.</strong> When Claude offers to schedule it, say yes and press <em>Schedule</em>. From then on, each new edition appears under <em>Scheduled</em> in Claude's sidebar every morning."
 tallyId: ""

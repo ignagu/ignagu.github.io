@@ -8,7 +8,7 @@ schedule: Every month, on the day you choose
 cover: ./cover.svg
 screenshots: []
 steps:
-  - "<strong>Connect your email and add the Skill.</strong> Any email service with a Claude connector works. Then download the Skill with the button on this page, open <em>Customize</em>, then <em>Skills</em>, click <em>+</em>, choose <em>Upload a skill</em>, pick the .zip, and switch it on."
+  - "<strong>Connect your email and add the Skill.</strong> Any email service with a Claude connector works. Then download the Skill with the button on this page, open <em>Plugins</em> in Claude on your computer or in a browser, click <em>Add</em>, choose <em>Upload plugin</em> and pick the .zip."
   - "<strong>Build your tracker.</strong> In a new chat, type: <em>Set up my bills and subscriptions tracker.</em> Claude scans your inbox, asks four quick questions, and builds your dashboard from your past emails."
   - "<strong>Make it monthly.</strong> When Claude offers to schedule it, say yes and press <em>Schedule</em>. From then on, the dashboard updates itself and a report lands in your inbox every month."
 tallyId: ""
